@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Quiz GraphNet TS</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; background-color: #f9f9f9; }
+.container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+h1 { text-align: center; color: #333; }
+.question { margin-bottom: 15px; }
+button { background-color: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+button:hover { background-color: #45a049; }
+.result { font-weight: bold; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Quiz GraphNet TS</h1>
+  <form id="quizForm">
+    <div class="question">
+      <p>1. De onde o GraphNet TS recebe o ar e o oxigênio?</p>
+      <label><input type="radio" name="q1" value="0"> De uma única entrada com ar comprimido.</label><br>
+      <label><input type="radio" name="q1" value="1"> De duas entradas separadas (ar e O₂) controladas por válvulas proporcionais.</label><br>
+      <label><input type="radio" name="q1" value="0"> De cilindros de CO₂.</label><br>
+      <label><input type="radio" name="q1" value="0"> De um reator interno de oxigênio.</label>
+    </div>
+    <div class="question">
+      <p>2. Qual é a função da válvula expiratória com diafragma?</p>
+      <label><input type="radio" name="q2" value="0"> Misturar ar e O₂ antes da inspiração.</label><br>
+      <label><input type="radio" name="q2" value="1"> Regular a resistência expiratória e manter a PEEP.</label><br>
+      <label><input type="radio" name="q2" value="0"> Monitorar batimentos cardíacos.</label><br>
+      <label><input type="radio" name="q2" value="0"> Carregar a bateria interna.</label>
+    </div>
+    <div class="question">
+      <p>3. O que acontece se a energia elétrica externa falhar durante a ventilação?</p>
+      <label><input type="radio" name="q3" value="0"> O ventilador desliga imediatamente.</label><br>
+      <label><input type="radio" name="q3" value="1"> O ventilador comuta automaticamente para a bateria interna.</label><br>
+      <label><input type="radio" name="q3" value="0"> Aumenta o fluxo inspiratório.</label><br>
+      <label><input type="radio" name="q3" value="0"> Inicia nebulização.</label>
+    </div>
+    <div class="question">
+      <p>4. Qual é a autonomia aproximada da bateria interna do GraphNet TS?</p>
+      <label><input type="radio" name="q4" value="0"> 30 minutos.</label><br>
+      <label><input type="radio" name="q4" value="1"> 2,5 horas.</label><br>
+      <label><input type="radio" name="q4" value="0"> 10 horas.</label><br>
+      <label><input type="radio" name="q4" value="0"> 24 horas.</label>
+    </div>
+    <div class="question">
+      <p>5. Para que serve a válvula de segurança (safety valve)?</p>
+      <label><input type="radio" name="q5" value="0"> Garantir uma FiO₂ constante.</label><br>
+      <label><input type="radio" name="q5" value="0"> Proteger contra descargas elétricas.</label><br>
+      <label><input type="radio" name="q5" value="1"> Permitir que o paciente respire ar ambiente quando faltam gás ou energia.</label><br>
+      <label><input type="radio" name="q5" value="0"> Aumentar o volume corrente.</label>
+    </div>
+    <button type="button" onclick="gradeQuiz()">Enviar</button>
+    <div class="result" id="result"></div>
+  </form>
+</div>
+<script>
+function gradeQuiz() {
+  var form = document.getElementById('quizForm');
+  var score = 0;
+  var total = 5;
+  for (var i = 1; i <= total; i++) {
+    var options = form['q'+i];
+    if (!options) continue;
+    for (var j = 0; j < options.length; j++) {
+      if (options[j].checked) {
+        score += parseInt(options[j].value);
+      }
+    }
+  }
+  var percentage = (score / total) * 100;
+  document.getElementById('result').innerHTML = 'Sua pontuação: ' + score + '/' + total + ' (' + percentage.toFixed(0) + '%)';
+}
+</script>
+</body>
+</html>
